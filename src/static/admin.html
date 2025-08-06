@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Math Tunisie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-red-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt text-2xl mr-3"></i>
+                    <span class="font-bold text-xl">Dashboard Admin</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-yellow-500 text-yellow-900 px-3 py-1 rounded-full text-sm font-medium">
+                        <i class="fas fa-crown mr-1"></i>Administrateur
+                    </div>
+                    <a href="/" class="bg-red-700 hover:bg-red-800 px-3 py-1 rounded-md text-sm">
+                        <i class="fas fa-home mr-1"></i>Accueil
+                    </a>
+                    <button onclick="logout()" class="bg-gray-600 hover:bg-gray-700 px-3 py-1 rounded-md text-sm">
+                        <i class="fas fa-sign-out-alt mr-1"></i>Déconnexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-lg h-screen">
+            <div class="p-4">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Menu Admin</h2>
+                <nav class="space-y-2">
+                    <a href="#dashboard" onclick="showSection('dashboard')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-tachometer-alt mr-3"></i>Tableau de bord
+                    </a>
+                    <a href="#users" onclick="showSection('users')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-users mr-3"></i>Utilisateurs
+                    </a>
+                    <a href="#content" onclick="showSection('content')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-book mr-3"></i>Cours / Exercices
+                    </a>
+                    <a href="#lives" onclick="showSection('lives')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-video mr-3"></i>Lives
+                    </a>
+                    <a href="#coins" onclick="showSection('coins')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-coins mr-3"></i>Coins / Paiements
+                    </a>
+                    <a href="#stats" onclick="showSection('stats')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-chart-bar mr-3"></i>Statistiques
+                    </a>
+                    <a href="#pages" onclick="showSection('pages')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-file-alt mr-3"></i>Pages
+                    </a>
+                    <a href="#theme" onclick="showSection('theme')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-palette mr-3"></i>Thème
+                    </a>
+                    <a href="#plugins" onclick="showSection('plugins')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-plug mr-3"></i>Plugins
+                    </a>
+                    <a href="#security" onclick="showSection('security')" class="flex items-center p-2 text-gray-700 hover:bg-gray-100 rounded-md">
+                        <i class="fas fa-shield-alt mr-3"></i>Sécurité
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-6">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">🛡️ Tableau de bord Admin</h1>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Utilisateurs totaux</p>
+                                <p class="text-2xl font-semibold text-gray-900">1,247</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-green-100 text-green-600">
+                                <i class="fas fa-video text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Lives actifs</p>
+                                <p class="text-2xl font-semibold text-gray-900">3</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                                <i class="fas fa-coins text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Revenus (TND)</p>
+                                <p class="text-2xl font-semibold text-gray-900">15,420</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-red-100 text-red-600">
+                                <i class="fas fa-exclamation-triangle text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Alertes</p>
+                                <p class="text-2xl font-semibold text-gray-900">2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-semibold mb-4">📊 Activité récente</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-red-50 rounded-lg">
+                            <i class="fas fa-exclamation-triangle text-red-600 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Alerte détectée dans le live "Algèbre avancée"</p>
+                                <p class="text-sm text-gray-600">Langage inapproprié détecté - Action requise</p>
+                            </div>
+                            <button class="ml-auto bg-red-600 text-white px-3 py-1 rounded text-sm">Gérer</button>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                            <i class="fas fa-user-check text-green-600 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Nouveau professeur validé</p>
+                                <p class="text-sm text-gray-600">Ahmed Ben Ali - Spécialité: Mathématiques</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                            <i class="fas fa-coins text-blue-600 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Achat de coins important</p>
+                                <p class="text-sm text-gray-600">500 coins achetés par Parent #1234</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">👥 Gestion des utilisateurs</h1>
+                
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-xl font-semibold">Liste des utilisateurs</h2>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                                <i class="fas fa-plus mr-2"></i>Ajouter utilisateur
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nom</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rôle</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Coins</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                                <i class="fas fa-user text-blue-600"></i>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Ahmed Ben Ali</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">ahmed@email.com</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Professeur</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">150</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Actif</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-blue-600 hover:text-blue-900 mr-3">Modifier</button>
+                                        <button class="text-red-600 hover:text-red-900">Suspendre</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                                <i class="fas fa-user-graduate text-purple-600"></i>
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Fatma Trabelsi</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">fatma@email.com</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Élève</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">75</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Actif</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-blue-600 hover:text-blue-900 mr-3">Modifier</button>
+                                        <button class="text-red-600 hover:text-red-900">Suspendre</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lives Section -->
+            <div id="lives" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">📺 Gestion des Lives</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Lives en attente -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold mb-4">⏳ Lives en attente de validation</h2>
+                        <div class="space-y-4">
+                            <div class="border rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-semibold">Algèbre avancée - Niveau Bac</h3>
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">En attente</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Professeur: Ahmed Ben Ali</p>
+                                <p class="text-sm text-gray-600 mb-3">Prévu: Aujourd'hui 15h00</p>
+                                <div class="flex space-x-2">
+                                    <button class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                                        <i class="fas fa-check mr-1"></i>Approuver
+                                    </button>
+                                    <button class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">
+                                        <i class="fas fa-times mr-1"></i>Rejeter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lives actifs -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold mb-4">🔴 Lives actifs</h2>
+                        <div class="space-y-4">
+                            <div class="border rounded-lg p-4 border-red-200 bg-red-50">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-semibold">Géométrie - Cercles et angles</h3>
+                                    <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">🔴 LIVE</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Professeur: Salma Khediri</p>
+                                <p class="text-sm text-gray-600 mb-2">👥 45 participants</p>
+                                <p class="text-sm text-gray-600 mb-3">💰 12 cadeaux reçus</p>
+                                <div class="flex space-x-2">
+                                    <button class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                        <i class="fas fa-eye mr-1"></i>Surveiller
+                                    </button>
+                                    <button class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">
+                                        <i class="fas fa-stop mr-1"></i>Arrêter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Section -->
+            <div id="security" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">🛡️ Sécurité & Journal</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Alertes actives -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold mb-4">🚨 Alertes actives</h2>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-red-500 bg-red-50 p-4">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-semibold text-red-800">Langage inapproprié détecté</h3>
+                                        <p class="text-sm text-red-600">Live: "Algèbre avancée"</p>
+                                        <p class="text-sm text-red-600">Utilisateur: user_12345</p>
+                                        <p class="text-xs text-red-500">Il y a 5 minutes</p>
+                                    </div>
+                                    <button class="bg-red-600 text-white px-3 py-1 rounded text-sm">Action</button>
+                                </div>
+                            </div>
+                            
+                            <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-semibold text-yellow-800">Partage de numéro de téléphone</h3>
+                                        <p class="text-sm text-yellow-600">Chat live: "Géométrie"</p>
+                                        <p class="text-sm text-yellow-600">Utilisateur: user_67890</p>
+                                        <p class="text-xs text-yellow-500">Il y a 12 minutes</p>
+                                    </div>
+                                    <button class="bg-yellow-600 text-white px-3 py-1 rounded text-sm">Vérifier</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Journal d'activité -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-semibold mb-4">📋 Journal d'activité</h2>
+                        <div class="space-y-3 max-h-96 overflow-y-auto">
+                            <div class="text-sm p-2 bg-gray-50 rounded">
+                                <span class="font-medium">10:30</span> - Connexion admin: admin@mathtunisie.tn
+                            </div>
+                            <div class="text-sm p-2 bg-blue-50 rounded">
+                                <span class="font-medium">10:25</span> - Nouveau professeur validé: Ahmed Ben Ali
+                            </div>
+                            <div class="text-sm p-2 bg-green-50 rounded">
+                                <span class="font-medium">10:20</span> - Live approuvé: "Géométrie - Cercles"
+                            </div>
+                            <div class="text-sm p-2 bg-red-50 rounded">
+                                <span class="font-medium">10:15</span> - Utilisateur suspendu: user_12345
+                            </div>
+                            <div class="text-sm p-2 bg-yellow-50 rounded">
+                                <span class="font-medium">10:10</span> - Alerte automatique: Langage inapproprié
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other sections (hidden by default) -->
+            <div id="content" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">📚 Gestion des contenus</h1>
+                <p class="text-gray-600">Section en cours de développement...</p>
+            </div>
+            
+            <div id="coins" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">💰 Gestion des coins</h1>
+                <p class="text-gray-600">Section en cours de développement...</p>
+            </div>
+            
+            <div id="stats" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">📊 Statistiques</h1>
+                <p class="text-gray-600">Section en cours de développement...</p>
+            </div>
+            
+            <div id="pages" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">📄 Gestion des pages</h1>
+                <p class="text-gray-600">Section en cours de développement...</p>
+            </div>
+            
+            <div id="theme" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">🎨 Gestion du thème</h1>
+                <p class="text-gray-600">Section en cours de développement...</p>
+            </div>
+            
+            <div id="plugins" class="section hidden">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">🔌 Gestion des plugins</h1>
+                <p class="text-gray-600">Section en cours de développement...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update active menu item
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('bg-gray-200');
+            });
+            document.querySelector(`a[href="#${sectionId}"]`).classList.add('bg-gray-200');
+        }
+        
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                window.location.href = '/';
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+        });
+    </script>
+</body>
+</html>
+

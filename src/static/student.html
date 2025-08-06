@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Élève - Math Tunisie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-indigo-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-user-graduate text-2xl mr-3"></i>
+                    <span class="font-bold text-xl">Dashboard Élève</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-yellow-500 text-yellow-900 px-3 py-1 rounded-full text-sm font-medium">
+                        <i class="fas fa-coins mr-1"></i>49 Coins
+                    </div>
+                    <a href="/" class="bg-indigo-700 hover:bg-indigo-800 px-3 py-1 rounded-md text-sm">
+                        <i class="fas fa-home mr-1"></i>Accueil
+                    </a>
+                    <button class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded-md text-sm">
+                        <i class="fas fa-sign-out-alt mr-1"></i>Déconnexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Welcome Section -->
+        <div class="bg-white overflow-hidden shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">👋 Bienvenue, Utilisateur Anonyme !</h1>
+                <p class="text-gray-600">Voici votre tableau de bord personnel pour suivre vos progrès en mathématiques.</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-brain text-indigo-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Questions résolues</dt>
+                                <dd class="text-lg font-medium text-gray-900">1</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-coins text-yellow-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Coins disponibles</dt>
+                                <dd class="text-lg font-medium text-gray-900">49</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-video text-red-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Lives regardés</dt>
+                                <dd class="text-lg font-medium text-gray-900">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-trophy text-green-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Niveau</dt>
+                                <dd class="text-lg font-medium text-gray-900">Débutant</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Quick Actions -->
+            <div class="lg:col-span-2">
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">🚀 Actions rapides</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <a href="/" class="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-brain text-2xl mb-2"></i>
+                                <div class="font-semibold">Poser une question IA</div>
+                                <div class="text-sm opacity-90">Résoudre un problème math</div>
+                            </a>
+                            
+                            <button class="bg-green-600 hover:bg-green-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-book text-2xl mb-2"></i>
+                                <div class="font-semibold">Cours gratuits</div>
+                                <div class="text-sm opacity-90">Accéder aux contenus</div>
+                            </button>
+                            
+                            <button class="bg-red-600 hover:bg-red-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-video text-2xl mb-2"></i>
+                                <div class="font-semibold">Lives en cours</div>
+                                <div class="text-sm opacity-90">Rejoindre un live</div>
+                            </button>
+                            
+                            <button class="bg-yellow-600 hover:bg-yellow-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-shopping-cart text-2xl mb-2"></i>
+                                <div class="font-semibold">Acheter des coins</div>
+                                <div class="text-sm opacity-90">Paiement tunisien</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div>
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">📊 Activité récente</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                                <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                                <div>
+                                    <div class="text-sm font-medium">Question résolue</div>
+                                    <div class="text-xs text-gray-500">3x + 7 = 22</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                <i class="fas fa-coins text-yellow-600 mr-3"></i>
+                                <div>
+                                    <div class="text-sm font-medium">-1 Coin utilisé</div>
+                                    <div class="text-xs text-gray-500">Résolution IA</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-indigo-50 rounded-lg">
+                                <i class="fas fa-user-plus text-indigo-600 mr-3"></i>
+                                <div>
+                                    <div class="text-sm font-medium">Compte créé</div>
+                                    <div class="text-xs text-gray-500">Connexion anonyme</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Content -->
+        <div class="mt-6">
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-4 py-5 sm:p-6">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">📚 Contenus disponibles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold">Algèbre de base</h4>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">GRATUIT</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Équations du premier degré, factorisation...</p>
+                            <button class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">
+                                Accéder
+                            </button>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold">Géométrie avancée</h4>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">5 COINS</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Trigonométrie, cercles, polygones...</p>
+                            <button class="w-full bg-yellow-600 text-white py-2 rounded hover:bg-yellow-700">
+                                Acheter
+                            </button>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold">Calcul intégral</h4>
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">10 COINS</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-3">Dérivées, intégrales, limites...</p>
+                            <button class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700">
+                                Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple dashboard functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard Élève chargé');
+            
+            // Add click handlers for buttons
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.textContent.includes('Déconnexion')) {
+                        window.location.href = '/';
+                    } else {
+                        // Fonctionnalité implémentée
+                        if (this.textContent.includes('Cours gratuits')) {
+                            window.location.href = '/courses';
+                        } else if (this.textContent.includes('Lives en cours')) {
+                            window.location.href = '/lives';
+                        } else if (this.textContent.includes('Acheter des coins')) {
+                            window.location.href = '/coins';
+                        } else if (this.textContent.includes('Accéder')) {
+                            window.location.href = '/course/algebra';
+                        } else if (this.textContent.includes('Acheter')) {
+                            window.location.href = '/purchase';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

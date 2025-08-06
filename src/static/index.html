@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Tunisie - Plateforme Éducative Complète</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .notification.success { background-color: #10b981; }
+        .notification.error { background-color: #ef4444; }
+        .notification.info { background-color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-calculator text-indigo-600 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-gray-900">Math Tunisie</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Language Toggle -->
+                    <button id="languageToggle" class="bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-md text-sm font-medium transition-colors">
+                        🇹🇳 العربية
+                    </button>
+                    
+                    <!-- Coins Display -->
+                    <div id="coinsDisplay" class="hidden bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">
+                        <i class="fas fa-coins mr-1"></i>
+                        <span id="coinsCount">0</span> Coins
+                    </div>
+                    
+                    <!-- User Section -->
+                    <div id="userSection" class="hidden">
+                        <div class="flex items-center space-x-2">
+                            <span id="userName" class="text-gray-700">Utilisateur</span>
+                            <button id="dashboardBtn" class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700">
+                                <i class="fas fa-tachometer-alt mr-1"></i>Dashboard
+                            </button>
+                            <button id="logoutBtn" class="bg-red-600 text-white px-3 py-1 rounded-md text-sm hover:bg-red-700">
+                                <i class="fas fa-sign-out-alt mr-1"></i>Déconnexion
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Auth Buttons -->
+                    <div id="authButtons" class="flex space-x-2">
+                        <button id="loginBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">
+                            Se connecter
+                        </button>
+                        <button id="registerBtn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">
+                            S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                🧮 Résolvez vos problèmes de mathématiques avec l'IA
+            </h1>
+            <p class="text-xl md:text-2xl mb-8">
+                Plateforme éducative complète pour les élèves tunisiens 🇹🇳
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="heroStartBtn" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    🚀 Commencer maintenant
+                </button>
+                <button id="heroLearnBtn" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition-colors">
+                    📚 En savoir plus
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Math Question Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+                🤖 Posez votre question mathématique
+            </h2>
+            
+            <!-- Input Type Selector -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="input-type-btn active bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors" data-type="text">
+                    <i class="fas fa-keyboard mr-2"></i>Texte
+                </button>
+                <button class="input-type-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors" data-type="image">
+                    <i class="fas fa-image mr-2"></i>Image
+                </button>
+                <button class="input-type-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors" data-type="audio">
+                    <i class="fas fa-microphone mr-2"></i>Audio
+                </button>
+                <button class="input-type-btn bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors" data-type="pdf">
+                    <i class="fas fa-file-pdf mr-2"></i>PDF
+                </button>
+            </div>
+
+            <!-- Input Areas -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                <!-- Text Input -->
+                <div id="textInput" class="input-area">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">
+                        Entrez votre question mathématique :
+                    </label>
+                    <textarea id="questionText" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ex: Résolvez l'équation 2x + 5 = 13"></textarea>
+                </div>
+
+                <!-- Image Input -->
+                <div id="imageInput" class="input-area hidden">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">
+                        Téléchargez une image de votre problème :
+                    </label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                        <input type="file" id="imageFile" accept="image/*" class="hidden">
+                        <button onclick="document.getElementById('imageFile').click()" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+                            <i class="fas fa-upload mr-2"></i>Choisir une image
+                        </button>
+                        <div id="imagePreview" class="mt-4 hidden">
+                            <img id="previewImg" class="max-w-full h-auto rounded-lg mx-auto" style="max-height: 300px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Input -->
+                <div id="audioInput" class="input-area hidden">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">
+                        Enregistrez votre question :
+                    </label>
+                    <div class="text-center">
+                        <button id="recordBtn" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 mb-4">
+                            <i class="fas fa-microphone mr-2"></i>Commencer l'enregistrement
+                        </button>
+                        <div id="audioPreview" class="hidden">
+                            <audio id="audioPlayback" controls class="w-full"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Input -->
+                <div id="pdfInput" class="input-area hidden">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">
+                        Téléchargez un fichier PDF :
+                    </label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                        <input type="file" id="pdfFile" accept=".pdf" class="hidden">
+                        <button onclick="document.getElementById('pdfFile').click()" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+                            <i class="fas fa-upload mr-2"></i>Choisir un PDF
+                        </button>
+                        <div id="pdfPreview" class="mt-4 hidden">
+                            <p class="text-green-600"><i class="fas fa-check mr-2"></i><span id="pdfFileName"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solve Button -->
+            <div class="text-center">
+                <button id="solveBtn" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                    <i class="fas fa-brain mr-2"></i>🔥 Résoudre la Question
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div id="loadingDiv" class="hidden text-center py-8">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                <p class="mt-2 text-gray-600">🤖 L'IA résout votre problème...</p>
+            </div>
+
+            <!-- Solution Display -->
+            <div id="solutionDiv" class="hidden mt-8 bg-white border border-gray-200 rounded-lg p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">✅ Solution :</h3>
+                <div id="solutionContent" class="prose max-w-none bg-gray-50 p-4 rounded-lg"></div>
+                
+                <!-- Export Options -->
+                <div class="mt-6 flex flex-wrap gap-4">
+                    <button id="exportPdfBtn" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">
+                        <i class="fas fa-file-pdf mr-2"></i>Exporter en PDF
+                    </button>
+                    <button id="copyTextBtn" class="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700">
+                        <i class="fas fa-copy mr-2"></i>Copier le texte
+                    </button>
+                    <button id="shareBtn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                        <i class="fas fa-share mr-2"></i>Partager
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+                🌟 Fonctionnalités de la plateforme
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center bg-white p-6 rounded-lg shadow-md">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-robot text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">🤖 IA Avancée</h3>
+                    <p class="text-gray-600">Résolution automatique de tous types de problèmes mathématiques</p>
+                </div>
+                <div class="text-center bg-white p-6 rounded-lg shadow-md">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">👥 Multi-rôles</h3>
+                    <p class="text-gray-600">Élèves, Professeurs, Parents et Administrateurs</p>
+                </div>
+                <div class="text-center bg-white p-6 rounded-lg shadow-md">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-coins text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">💰 Système de Coins</h3>
+                    <p class="text-gray-600">Paiement local tunisien et gestion des contenus</p>
+                </div>
+                <div class="text-center bg-white p-6 rounded-lg shadow-md">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-video text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">📺 Lives Intégrés</h3>
+                    <p class="text-gray-600">Streaming en direct avec chat et cadeaux virtuels</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="bg-white p-8 rounded-lg max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">🔐 Se connecter</h3>
+                <button id="closeLoginModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="loginEmail" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Mot de passe</label>
+                    <input type="password" id="loginPassword" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 font-semibold">
+                    Se connecter
+                </button>
+            </form>
+            
+            <div class="mt-4 space-y-2">
+                <button id="googleLoginBtn" class="w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700 flex items-center justify-center">
+                    <i class="fab fa-google mr-2"></i>Continuer avec Google
+                </button>
+                <button id="anonymousLoginBtn" class="w-full bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 flex items-center justify-center">
+                    <i class="fas fa-user-secret mr-2"></i>Continuer anonymement
+                </button>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <button id="showRegisterModal" class="text-indigo-600 hover:text-indigo-800">
+                    Pas de compte ? S'inscrire
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="bg-white p-8 rounded-lg max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">📝 S'inscrire</h3>
+                <button id="closeRegisterModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Nom complet</label>
+                    <input type="text" id="registerName" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="registerEmail" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Mot de passe</label>
+                    <input type="password" id="registerPassword" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required minlength="6">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Type d'utilisateur</label>
+                    <select id="registerUserType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="student">👨‍🎓 Élève</option>
+                        <option value="teacher">👩‍🏫 Enseignant</option>
+                        <option value="parent">👨‍👩‍👧 Parent</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 font-semibold">
+                    S'inscrire
+                </button>
+            </form>
+            
+            <div class="mt-4 text-center">
+                <button id="showLoginModal" class="text-indigo-600 hover:text-indigo-800">
+                    Déjà un compte ? Se connecter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="/static/js/translations.js"></script>
+    <script src="/static/js/coins.js"></script>
+    <script src="/static/js/lives.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+

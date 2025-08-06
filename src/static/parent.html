@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Parent - Math Tunisie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-purple-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-users text-2xl mr-3"></i>
+                    <span class="font-bold text-xl">Dashboard Parent</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-purple-700 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        <i class="fas fa-coins mr-1"></i>150 Coins
+                    </div>
+                    <a href="/" class="bg-purple-700 hover:bg-purple-800 px-3 py-1 rounded-md text-sm">
+                        <i class="fas fa-home mr-1"></i>Accueil
+                    </a>
+                    <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded-md text-sm">
+                        <i class="fas fa-sign-out-alt mr-1"></i>Déconnexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Welcome Section -->
+        <div class="bg-white overflow-hidden shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">👪 Bienvenue, Mme Fatma !</h1>
+                <p class="text-gray-600">Suivez les progrès de vos enfants et gérez leur apprentissage en mathématiques.</p>
+            </div>
+        </div>
+
+        <!-- Children Overview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Child 1 -->
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-user-graduate text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900">Ahmed (15 ans)</h3>
+                            <p class="text-sm text-gray-500">1ère année Bac Sciences</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Actif</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">8.5</div>
+                            <div class="text-xs text-gray-500">Moyenne</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">12</div>
+                            <div class="text-xs text-gray-500">Cours suivis</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">45</div>
+                            <div class="text-xs text-gray-500">Coins restants</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewProgress('ahmed')" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded text-sm hover:bg-blue-700">
+                            <i class="fas fa-chart-line mr-1"></i>Voir progrès
+                        </button>
+                        <button onclick="addCoins('ahmed')" class="flex-1 bg-green-600 text-white px-3 py-2 rounded text-sm hover:bg-green-700">
+                            <i class="fas fa-plus mr-1"></i>Ajouter coins
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Child 2 -->
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="h-12 w-12 rounded-full bg-pink-100 flex items-center justify-center">
+                            <i class="fas fa-user-graduate text-pink-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900">Salma (13 ans)</h3>
+                            <p class="text-sm text-gray-500">8ème année de base</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Actif</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">9.2</div>
+                            <div class="text-xs text-gray-500">Moyenne</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">8</div>
+                            <div class="text-xs text-gray-500">Cours suivis</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">32</div>
+                            <div class="text-xs text-gray-500">Coins restants</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button onclick="viewProgress('salma')" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded text-sm hover:bg-blue-700">
+                            <i class="fas fa-chart-line mr-1"></i>Voir progrès
+                        </button>
+                        <button onclick="addCoins('salma')" class="flex-1 bg-green-600 text-white px-3 py-2 rounded text-sm hover:bg-green-700">
+                            <i class="fas fa-plus mr-1"></i>Ajouter coins
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">🚀 Actions rapides</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="buyCoins()" class="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-shopping-cart text-2xl mb-2"></i>
+                                <div class="font-semibold">Acheter des coins</div>
+                                <div class="text-sm opacity-90">Paiement sécurisé</div>
+                            </button>
+                            
+                            <button onclick="parentalControls()" class="bg-orange-600 hover:bg-orange-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-shield-alt text-2xl mb-2"></i>
+                                <div class="font-semibold">Contrôle parental</div>
+                                <div class="text-sm opacity-90">Gérer les restrictions</div>
+                            </button>
+                            
+                            <button onclick="viewReports()" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-file-alt text-2xl mb-2"></i>
+                                <div class="font-semibold">Rapports détaillés</div>
+                                <div class="text-sm opacity-90">Progrès et activité</div>
+                            </button>
+                            
+                            <button onclick="contactTeacher()" class="bg-green-600 hover:bg-green-700 text-white p-4 rounded-lg text-center transition-colors">
+                                <i class="fas fa-comments text-2xl mb-2"></i>
+                                <div class="font-semibold">Contacter professeur</div>
+                                <div class="text-sm opacity-90">Support personnalisé</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">📊 Activité récente</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                                <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </div>
+                                <div class="ml-4 flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Ahmed a terminé le cours "Algèbre de base"</p>
+                                    <p class="text-sm text-gray-500">Note obtenue: 16/20 • Il y a 2 heures</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-video text-blue-600"></i>
+                                </div>
+                                <div class="ml-4 flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Salma a participé au live "Géométrie"</p>
+                                    <p class="text-sm text-gray-500">Durée: 45 minutes • Hier à 14h30</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-yellow-50 rounded-lg">
+                                <div class="h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center">
+                                    <i class="fas fa-coins text-yellow-600"></i>
+                                </div>
+                                <div class="ml-4 flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Ahmed a utilisé 5 coins</p>
+                                    <p class="text-sm text-gray-500">Cours "Trigonométrie avancée" • Hier à 16h00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                                <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <i class="fas fa-question text-purple-600"></i>
+                                </div>
+                                <div class="ml-4 flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Salma a posé une question à l'IA</p>
+                                    <p class="text-sm text-gray-500">Sujet: Équations du second degré • Il y a 3 heures</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Spending Summary -->
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">💰 Dépenses ce mois</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Achat de coins</span>
+                                <span class="text-sm font-medium">45 TND</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Cours premium</span>
+                                <span class="text-sm font-medium">25 TND</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Lives privés</span>
+                                <span class="text-sm font-medium">15 TND</span>
+                            </div>
+                            <hr>
+                            <div class="flex justify-between font-semibold">
+                                <span>Total</span>
+                                <span class="text-purple-600">85 TND</span>
+                            </div>
+                        </div>
+                        <button onclick="viewFullHistory()" class="mt-4 w-full bg-purple-600 text-white px-3 py-2 rounded text-sm hover:bg-purple-700">
+                            Voir l'historique complet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Parental Controls -->
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">🛡️ Contrôles parentaux</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Limite de temps quotidienne</p>
+                                    <p class="text-xs text-gray-500">Ahmed: 2h, Salma: 1h30</p>
+                                </div>
+                                <button class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs">Modifier</button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Limite de dépenses</p>
+                                    <p class="text-xs text-gray-500">100 TND/mois</p>
+                                </div>
+                                <button class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs">Modifier</button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Notifications</p>
+                                    <p class="text-xs text-gray-500">Activées</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked class="h-4 w-4 text-purple-600 rounded">
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Accès aux lives</p>
+                                    <p class="text-xs text-gray-500">Avec supervision</p>
+                                </div>
+                                <button class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs">Modifier</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">📈 Statistiques rapides</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Temps d'étude total</span>
+                                <span class="text-sm font-medium">24h cette semaine</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Questions IA posées</span>
+                                <span class="text-sm font-medium">18 cette semaine</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Lives suivis</span>
+                                <span class="text-sm font-medium">5 cette semaine</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Progression moyenne</span>
+                                <span class="text-sm font-medium text-green-600">+12% ce mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewProgress(child) {
+            alert(`Affichage des progrès de ${child} en cours de développement`);
+        }
+        
+        function addCoins(child) {
+            alert(`Ajout de coins pour ${child} en cours de développement`);
+        }
+        
+        function buyCoins() {
+            alert('Fonctionnalité d\'achat de coins en cours de développement');
+        }
+        
+        function parentalControls() {
+            alert('Fonctionnalité de contrôle parental en cours de développement');
+        }
+        
+        function viewReports() {
+            alert('Fonctionnalité de rapports détaillés en cours de développement');
+        }
+        
+        function contactTeacher() {
+            alert('Fonctionnalité de contact professeur en cours de développement');
+        }
+        
+        function viewFullHistory() {
+            alert('Fonctionnalité d\'historique complet en cours de développement');
+        }
+        
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                window.location.href = '/';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard Parent chargé');
+        });
+    </script>
+</body>
+</html>
+
